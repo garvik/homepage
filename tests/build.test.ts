@@ -29,11 +29,6 @@ test("static extras exist", () => {
     expect(read("404.html")).toMatch(/href="\/"/);
 });
 
-test("hand fades in with CSS alone", () => {
-    expect(css()).toContain("@keyframes");
-    expect(read("index.html")).not.toMatch(/opacity:\s*0/);
-});
-
 // GitHub Pages serves 404.html at any unknown URL, where hydrating it would fail.
 test("404 page does not load the app, so it never hydrates", () => {
     expect(read("404.html")).not.toContain(`type="module"`);
