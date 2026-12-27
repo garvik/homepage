@@ -1,6 +1,4 @@
-function Hand() {
-    return <span className="animate-hand">👋</span>;
-}
+import { Hand } from "./hand";
 
 export function Main() {
     return (
