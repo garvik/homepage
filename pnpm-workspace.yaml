@@ -3,3 +3,4 @@ allowBuilds:
   "@tanstack/react-start": false
 saveExact: true
 minimumReleaseAge: 1440
+trustPolicy: no-downgrade
