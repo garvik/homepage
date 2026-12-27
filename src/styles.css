@@ -9,13 +9,6 @@
     --font-sans:
         "Source Sans 3 Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell,
         "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
-    --animate-hand: hand-fade 2000ms linear both;
-
-    @keyframes hand-fade {
-        from {
-            opacity: 0;
-        }
-    }
 }
 
 @layer base {

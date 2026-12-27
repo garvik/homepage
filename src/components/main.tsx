@@ -1,11 +1,7 @@
-import { Hand } from "./hand";
-
 export function Main() {
     return (
         <main className="w-full max-w-160 px-8 text-lg leading-relaxed">
-            <p className="mb-0 text-3xl">
-                <Hand /> Hi, I&apos;m
-            </p>
+            <p className="mb-0 text-3xl">👋 Hi, I&apos;m</p>
             <h1 className="mb-8 text-[5rem] leading-none font-bold tracking-tight text-secondary sm:text-9xl">Mike</h1>
             <p>
                 Full-stack developer. Likes to experiment with new tech. Cares about little details, optimizations,
