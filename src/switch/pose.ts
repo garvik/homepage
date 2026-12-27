@@ -3,7 +3,7 @@ export const partNames = ["top", "stem", "jacket", "spring", "contacts"] as cons
 export type PartName = (typeof partNames)[number];
 export type Lifts = Record<PartName, number>;
 
-export const loopSeconds = 10;
+const loopSeconds = 10;
 
 export const explodedLifts: Lifts = { top: 38.4, stem: 26.4, jacket: 20, spring: 11.2, contacts: 7.2 };
 
