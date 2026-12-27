@@ -26,7 +26,8 @@ export const Route = createRootRoute({
         meta: [
             { charSet: "utf-8" },
             { name: "viewport", content: "width=device-width, initial-scale=1" },
-            { title: "MC" },
+            { title: "Mike · Full-stack developer" },
+            { name: "description", content: "Full-stack developer working with ASP.NET Core and React." },
         ],
         links: [{ rel: "icon", href: "/favicon.ico" }],
     }),
