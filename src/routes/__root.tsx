@@ -1,6 +1,8 @@
 import { createRootRoute, HeadContent, Outlet, Scripts, useMatch } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+
 import { NotFound } from "../components/NotFound";
+
 import "../styles.css";
 
 export const Route = createRootRoute({

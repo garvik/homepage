@@ -1,8 +1,6 @@
-
 function Hand() {
     return <span className="animate-hand">👋</span>;
 }
-
 
 export function Main() {
     return (

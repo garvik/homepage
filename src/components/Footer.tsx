@@ -1,7 +1,6 @@
 import { GithubSvg } from "./GithubSvg";
 import { LinkedInSvg } from "./LinkedInSvg";
 
-
 export function Footer() {
     return (
         <footer className="h-[50px] flex-[0]">
