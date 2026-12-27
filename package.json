@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource-variable/source-sans-3": "6.0.0",
     "@tanstack/react-router": "1.172.1",
     "@tanstack/react-start": "1.170.3",
     "react": "19.3.1",

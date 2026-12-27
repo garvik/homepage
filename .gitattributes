@@ -1,2 +1,1 @@
-# oxfmt checks for LF, so check files out with LF on Windows too.
 * text=auto eol=lf

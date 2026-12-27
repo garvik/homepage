@@ -17,7 +17,7 @@ pnpm dev
 | Command          | What it does                                       |
 | ---------------- | -------------------------------------------------- |
 | `pnpm build`     | Writes the static site to `dist/client`            |
-| `pnpm test`      | Checks the built output, so run `pnpm build` first |
+| `pnpm test`      | Runs the Vitest tests                              |
 | `pnpm lint`      | oxlint and a formatting check                      |
 | `pnpm format`    | Formats with oxfmt                                 |
 | `pnpm typecheck` | `tsc --noEmit`                                     |

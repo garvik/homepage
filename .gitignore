@@ -1,22 +1,18 @@
-# dependencies
 /node_modules
 
-# build output
 /dist
 /.output
 /.tanstack
 *.tsbuildinfo
 
-# testing
 /coverage
 
-# misc
 .DS_Store
 *.pem
 
-# debug
 npm-debug.log*
 pnpm-debug.log*
 
-# local env files
 .env*.local
+
+/docs/superpowers

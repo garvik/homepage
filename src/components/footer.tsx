@@ -1,5 +1,5 @@
-import { GithubSvg } from "./GithubSvg";
-import { LinkedInSvg } from "./LinkedInSvg";
+import { GithubSvg } from "./github-svg";
+import { LinkedInSvg } from "./linkedin-svg";
 
 export function Footer() {
     return (

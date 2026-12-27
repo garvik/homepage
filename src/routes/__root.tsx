@@ -1,7 +1,7 @@
 import { createRootRoute, HeadContent, Outlet, Scripts, useMatch } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
-import { NotFound } from "../components/NotFound";
+import { NotFound } from "../components/not-found";
 
 import "../styles.css";
 
@@ -20,8 +20,7 @@ export const Route = createRootRoute({
 });
 
 function RootDocument({ children }: { children: ReactNode }) {
-    // The 404 page stays static: it is served at URLs the client router would not match it to.
-    const isStatic404 = useMatch({ from: "/404", shouldThrow: false }) !== undefined;
+    const isServedAtUnknownUrls = useMatch({ from: "/404", shouldThrow: false }) !== undefined;
 
     return (
         <html lang="en">
@@ -30,7 +29,7 @@ function RootDocument({ children }: { children: ReactNode }) {
             </head>
             <body>
                 {children}
-                {!isStatic404 && <Scripts />}
+                {!isServedAtUnknownUrls && <Scripts />}
             </body>
         </html>
     );

@@ -6,6 +6,7 @@ import { defineConfig } from "vite";
 export default defineConfig({
     plugins: [
         tanstackStart({
+            router: { generatedRouteTree: "route-tree.gen.ts" },
             pages: [{ path: "/404", prerender: { outputPath: "/404.html" } }],
             prerender: { enabled: true },
         }),

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { Footer } from "../components/Footer";
-import { Main } from "../components/Main";
+import { Footer } from "../components/footer";
+import { Main } from "../components/main";
 
 export const Route = createFileRoute("/")({ component: Home });
 
