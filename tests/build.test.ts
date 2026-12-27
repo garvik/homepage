@@ -37,3 +37,9 @@ test("hand fades in with CSS alone", () => {
 test("404 page does not load the app, so it never hydrates", () => {
     expect(read("404.html")).not.toContain(`type="module"`);
 });
+
+test("styles are built by Tailwind with the site's theme", () => {
+    const built = css();
+    expect(built).toContain("tailwindcss v4");
+    for (const value of ["#23d18b", "#1e1e1e", "65ch"]) expect(built).toContain(value);
+});
