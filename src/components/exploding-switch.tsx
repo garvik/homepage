@@ -2,10 +2,10 @@ import { startTransition } from "react";
 
 const idleFallbackMilliseconds = 200;
 
-async function whenPageIsIdle(signal: AbortSignal) {
+async function waitForPageIdle(signal: AbortSignal) {
     const { promise, resolve } = Promise.withResolvers<null>();
 
-    function waitForIdle() {
+    function requestIdle() {
         if ("requestIdleCallback" in globalThis) {
             globalThis.requestIdleCallback(() => {
                 resolve(null);
@@ -16,9 +16,9 @@ async function whenPageIsIdle(signal: AbortSignal) {
     }
 
     if (document.readyState === "complete") {
-        waitForIdle();
+        requestIdle();
     } else {
-        globalThis.addEventListener("load", waitForIdle, { once: true, signal });
+        globalThis.addEventListener("load", requestIdle, { once: true, signal });
     }
 
     await promise;
@@ -26,7 +26,7 @@ async function whenPageIsIdle(signal: AbortSignal) {
 
 async function loadSwitch(container: HTMLElement, signal: AbortSignal) {
     try {
-        await whenPageIsIdle(signal);
+        await waitForPageIdle(signal);
         const { mountSwitch } = await import("../switch/mount-switch");
 
         if (!signal.aborted) {

@@ -1,8 +1,8 @@
 import { Group } from "three";
 
-import { box, etch, outlined, slab, type Point } from "../drawing";
+import { buildBox, buildSlab, etch, outlineMeshes, type Point } from "../drawing";
 import type { Styles } from "../styles";
-import { circle, rectangle, rows } from "./paths";
+import { traceCircle, traceRectangle, traceRows } from "./paths";
 
 const leaf: Point[] = [
     [-4.4, 1.4],
@@ -24,10 +24,10 @@ const leaf: Point[] = [
 ];
 
 const stamp: Point[][] = [
-    circle(-1.2, 4.2, 0.55),
-    circle(1.2, 4.2, 0.55),
-    rectangle([-1.7, 2], [3.4, 1.2]),
-    ...rows([-1.7, 2.4], { width: 3.4, step: 0.4, count: 2 }),
+    traceCircle(-1.2, 4.2, 0.55),
+    traceCircle(1.2, 4.2, 0.55),
+    traceRectangle([-1.7, 2], [3.4, 1.2]),
+    ...traceRows([-1.7, 2.4], { width: 3.4, step: 0.4, count: 2 }),
     [
         [-2.3, 1.8],
         [-1.7, 2],
@@ -38,15 +38,15 @@ const stamp: Point[][] = [
     ],
 ];
 
-export function contacts({ materials: { gold }, strokes }: Styles) {
-    const bentLeaf = slab(gold, leaf, { depth: 2.2 });
+export function buildContacts({ materials: { gold }, strokes }: Styles) {
+    const bentLeaf = buildSlab(gold, leaf, { depth: 2.2 });
     bentLeaf.geometry.rotateY(-Math.PI / 2);
     const plates = [
-        box(gold, [4.6, 4, 0.3], [0, 3.4, -4.6]),
-        ...[-1.6, 1.6].map((x) => box(gold, [1, 2.2, 0.3], [x, 0.6, -4.6])),
+        buildBox(gold, [4.6, 4, 0.3], [0, 3.4, -4.6]),
+        ...[-1.6, 1.6].map((x) => buildBox(gold, [1, 2.2, 0.3], [x, 0.6, -4.6])),
         bentLeaf,
     ];
     const stamps = [-4.42, -4.78].map((z) => etch(strokes.detail, stamp, (u, v) => [u, v, z]));
 
-    return new Group().add(...outlined(plates, strokes.ink, strokes.sketch), ...stamps);
+    return new Group().add(...outlineMeshes(plates, strokes.ink, strokes.sketch), ...stamps);
 }

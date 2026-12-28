@@ -9,7 +9,7 @@ export const corners: Point[] = [
     [-1, 1],
 ];
 
-export const rectangle = ([u, v]: Point, [width, height]: Point): Point[] => [
+export const traceRectangle = ([u, v]: Point, [width, height]: Point): Point[] => [
     [u, v],
     [u + width, v],
     [u + width, v + height],
@@ -17,21 +17,21 @@ export const rectangle = ([u, v]: Point, [width, height]: Point): Point[] => [
     [u, v],
 ];
 
-export const circle = (u: number, v: number, radius: number): Point[] =>
+export const traceCircle = (u: number, v: number, radius: number): Point[] =>
     Array.from({ length: 17 }, (_, index) => [
         u + Math.cos((index / 16) * Math.PI * 2) * radius,
         v + Math.sin((index / 16) * Math.PI * 2) * radius,
     ]);
 
-export const screw = (u: number, v: number, radius: number): Point[][] => [
-    circle(u, v, radius),
+export const traceScrew = (u: number, v: number, radius: number): Point[][] => [
+    traceCircle(u, v, radius),
     [
         [u - radius * 0.7, v - radius * 0.7],
         [u + radius * 0.7, v + radius * 0.7],
     ],
 ];
 
-export const rows = (
+export const traceRows = (
     [u, v]: Point,
     { width, step, count }: { width: number; step: number; count: number },
 ): Point[][] =>
@@ -40,13 +40,13 @@ export const rows = (
         [u + width, v + index * step],
     ]);
 
-export const fourSides = (depth: (v: number) => number): Place[] => [
-    (u, v) => [u, v, depth(v)],
-    (u, v) => [-u, v, -depth(v)],
-    (u, v) => [depth(v), v, -u],
-    (u, v) => [-depth(v), v, u],
+export const createSidePlaces = (computeDepth: (v: number) => number): Place[] => [
+    (u, v) => [u, v, computeDepth(v)],
+    (u, v) => [-u, v, -computeDepth(v)],
+    (u, v) => [computeDepth(v), v, -u],
+    (u, v) => [-computeDepth(v), v, u],
 ];
 
-export const flat =
+export const createFlatPlace =
     (height: number): Place =>
     (u, v) => [u, height, v];

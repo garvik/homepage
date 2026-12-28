@@ -17,30 +17,30 @@ function easeInOut(progress: number) {
     return clamped < 0.5 ? 4 * clamped ** 3 : 1 - (-2 * clamped + 2) ** 3 / 2;
 }
 
-function progressThrough({ start, duration }: typeof opening, time: number) {
+function computeProgress({ start, duration }: typeof opening, time: number) {
     return easeInOut((time - start) / duration);
 }
 
-export function liftsAt(seconds: number): Lifts {
+export function computeLifts(seconds: number): Lifts {
     const time = seconds % loopSeconds;
 
-    function liftOf(name: PartName) {
+    function computeLift(name: PartName) {
         const place = partNames.indexOf(name);
-        const opened = progressThrough(opening, time - place * staggerSeconds);
-        const closed = progressThrough(closing, time - (partNames.length - 1 - place) * staggerSeconds);
+        const opened = computeProgress(opening, time - place * staggerSeconds);
+        const closed = computeProgress(closing, time - (partNames.length - 1 - place) * staggerSeconds);
 
         return explodedLifts[name] * opened * (1 - closed);
     }
 
     return {
-        top: liftOf("top"),
-        stem: liftOf("stem"),
-        jacket: liftOf("jacket"),
-        spring: liftOf("spring"),
-        contacts: liftOf("contacts"),
+        top: computeLift("top"),
+        stem: computeLift("stem"),
+        jacket: computeLift("jacket"),
+        spring: computeLift("spring"),
+        contacts: computeLift("contacts"),
     };
 }
 
-export function explodedShare(lifts: Lifts) {
+export function measureExplodedShare(lifts: Lifts) {
     return partNames.reduce((sum, name) => sum + lifts[name] / explodedLifts[name], 0) / partNames.length;
 }
