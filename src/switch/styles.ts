@@ -52,7 +52,7 @@ const fragmentShader = `
     }
 `;
 
-function fill({ lit, shade, opacity }: typeof fills.glass, pixelRatio: number) {
+function createFill({ lit, shade, opacity }: typeof fills.glass, pixelRatio: number) {
     const isSolid = opacity === 1;
 
     return new ShaderMaterial({
@@ -76,26 +76,27 @@ function fill({ lit, shade, opacity }: typeof fills.glass, pixelRatio: number) {
 
 export function createStyles(pixelRatio: number) {
     const resolution = new Vector2();
-    const stroke = (line: typeof lines.ink) => new LineMaterial({ ...line, transparent: line.opacity < 1, resolution });
+    const createStroke = (line: typeof lines.ink) =>
+        new LineMaterial({ ...line, transparent: line.opacity < 1, resolution });
 
     return {
         resolution,
         materials: {
-            housing: fill(fills.housing, pixelRatio),
-            stem: fill(fills.stem, pixelRatio),
-            jacket: fill(fills.jacket, pixelRatio),
-            steel: fill(fills.steel, pixelRatio),
-            gold: fill(fills.gold, pixelRatio),
-            glass: fill(fills.glass, pixelRatio),
+            housing: createFill(fills.housing, pixelRatio),
+            stem: createFill(fills.stem, pixelRatio),
+            jacket: createFill(fills.jacket, pixelRatio),
+            steel: createFill(fills.steel, pixelRatio),
+            gold: createFill(fills.gold, pixelRatio),
+            glass: createFill(fills.glass, pixelRatio),
         },
         strokes: {
-            ink: stroke(lines.ink),
-            sketch: stroke(lines.sketch),
-            glass: stroke(lines.glass),
-            glassSketch: stroke(lines.glassSketch),
-            detail: stroke(lines.detail),
-            glassDetail: stroke(lines.glassDetail),
-            shine: stroke(lines.shine),
+            ink: createStroke(lines.ink),
+            sketch: createStroke(lines.sketch),
+            glass: createStroke(lines.glass),
+            glassSketch: createStroke(lines.glassSketch),
+            detail: createStroke(lines.detail),
+            glassDetail: createStroke(lines.glassDetail),
+            shine: createStroke(lines.shine),
         },
         hull: new MeshBasicMaterial({ color: inkColor, side: BackSide }),
     };

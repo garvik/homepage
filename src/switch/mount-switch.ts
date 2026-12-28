@@ -9,7 +9,7 @@ import {
 } from "three";
 
 import { buildSwitch } from "./build-switch";
-import { explodedLifts, explodedShare, liftsAt, partNames, type Lifts } from "./pose";
+import { computeLifts, explodedLifts, measureExplodedShare, partNames, type Lifts } from "./pose";
 import { createStyles, type Styles } from "./styles";
 
 type Switch = ReturnType<typeof buildSwitch>;
@@ -36,7 +36,7 @@ function pose({ model, parts }: Switch, lifts: Lifts, seconds: number) {
     model.rotation.set(0, rotation.start + seconds * rotation.radiansPerSecond, 0);
 }
 
-function frame(camera: OrthographicCamera, aspect: number, center: number) {
+function frameCamera(camera: OrthographicCamera, aspect: number, center: number) {
     const height = Math.max(view.smallestHeight, view.smallestWidth / aspect);
     const width = height * aspect;
     Object.assign(camera, { top: height / 2, bottom: -height / 2, left: -width / 2, right: width / 2 });
@@ -54,10 +54,10 @@ function createView(container: HTMLElement, styles: Styles, renderer: WebGLRende
 
     function draw(now = performance.now()) {
         const seconds = isStill ? 0 : Math.max(0, now - startedAt) / millisecondsPerSecond;
-        const lifts = isStill ? explodedLifts : liftsAt(seconds);
+        const lifts = isStill ? explodedLifts : computeLifts(seconds);
         pose(built, lifts, seconds);
-        const center = view.assembledCenter + view.centerTravel * explodedShare(lifts);
-        frame(camera, container.clientWidth / container.clientHeight, center);
+        const center = view.assembledCenter + view.centerTravel * measureExplodedShare(lifts);
+        frameCamera(camera, container.clientWidth / container.clientHeight, center);
         renderer.render(scene, camera);
     }
 

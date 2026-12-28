@@ -27,31 +27,35 @@ const rodSides = 20;
 const curveSegments = 6;
 const coordinatesPerVertex = 3;
 
-export function at<Target extends Object3D>(object: Target, position: Position) {
+export function placeAt<Target extends Object3D>(object: Target, position: Position) {
     object.position.set(...position);
     return object;
 }
 
-export function solid(geometry: BufferGeometry, material: Material, position: Position = [0, 0, 0]) {
-    return at(new Mesh(geometry, material), position);
+export function buildSolid(geometry: BufferGeometry, material: Material, position: Position = [0, 0, 0]) {
+    return placeAt(new Mesh(geometry, material), position);
 }
 
-export function box(material: Material, size: Position, position: Position) {
-    return solid(new BoxGeometry(...size), material, position);
+export function buildBox(material: Material, size: Position, position: Position) {
+    return buildSolid(new BoxGeometry(...size), material, position);
 }
 
-export function rod(material: Material, [radiusTop, radiusBottom, height]: Position, position: Position) {
-    return solid(new CylinderGeometry(radiusTop, radiusBottom, height, rodSides), material, position);
+export function buildRod(material: Material, [radiusTop, radiusBottom, height]: Position, position: Position) {
+    return buildSolid(new CylinderGeometry(radiusTop, radiusBottom, height, rodSides), material, position);
 }
 
-export function slab(material: Material, points: Point[], { depth, position }: { depth: number; position?: Position }) {
+export function buildSlab(
+    material: Material,
+    points: Point[],
+    { depth, position }: { depth: number; position?: Position },
+) {
     const shape = new Shape(points.map(([x, y]) => new Vector2(x, y)));
     const geometry = new ExtrudeGeometry(shape, { depth, bevelEnabled: false });
 
-    return solid(geometry.translate(0, 0, -depth / 2), material, position);
+    return buildSolid(geometry.translate(0, 0, -depth / 2), material, position);
 }
 
-function roundedSquare<Outline extends Path>(path: Outline, size: number, radius: number) {
+function traceRoundedSquare<Outline extends Path>(path: Outline, size: number, radius: number) {
     const half = size / 2;
     const inner = half - radius;
 
@@ -67,7 +71,7 @@ function roundedSquare<Outline extends Path>(path: Outline, size: number, radius
     return path;
 }
 
-function tapered(geometry: BufferGeometry, height: number, taper: number) {
+function taperGeometry(geometry: BufferGeometry, height: number, taper: number) {
     const positions = geometry.getAttribute("position");
     const vertices = Array.from({ length: positions.count }, (_, index) => {
         const y = positions.getY(index);
@@ -80,7 +84,7 @@ function tapered(geometry: BufferGeometry, height: number, taper: number) {
     return geometry;
 }
 
-export function tube(
+export function buildTube(
     material: Material,
     {
         outer,
@@ -90,28 +94,28 @@ export function tube(
         taper = 1,
     }: { outer: number; inner?: number; height: number; y: number; taper?: number },
 ) {
-    const shape = roundedSquare(new Shape(), outer, corner.outer);
-    const holes = inner === undefined ? [] : [roundedSquare(new Path(), inner, corner.inner)];
+    const shape = traceRoundedSquare(new Shape(), outer, corner.outer);
+    const holes = inner === undefined ? [] : [traceRoundedSquare(new Path(), inner, corner.inner)];
     const geometry = new ExtrudeGeometry(Object.assign(shape, { holes }), {
         depth: height,
         bevelEnabled: false,
         curveSegments,
     }).rotateX(-Math.PI / 2);
 
-    return solid(tapered(geometry, height, taper), material, [0, y, 0]);
+    return buildSolid(taperGeometry(geometry, height, taper), material, [0, y, 0]);
 }
 
-function segments(material: LineMaterial, points: number[]) {
+function buildSegments(material: LineMaterial, points: number[]) {
     return new LineSegments2(new LineSegmentsGeometry().setPositions([...points]), material);
 }
 
-export function outlined(meshes: Mesh[], main: LineMaterial, loose: LineMaterial) {
+export function outlineMeshes(meshes: Mesh[], main: LineMaterial, loose: LineMaterial) {
     return meshes.map((mesh) => {
         const edges = new EdgesGeometry(mesh.geometry, creaseDegrees);
         const points = [...edges.getAttribute("position").array];
         const wobbled = points.map((value, index) => value + Math.sin(index * wobble.frequency) * wobble.distance);
         edges.dispose();
-        return mesh.add(segments(main, points), segments(loose, wobbled));
+        return mesh.add(buildSegments(main, points), buildSegments(loose, wobbled));
     });
 }
 
@@ -120,5 +124,5 @@ export function etch(material: LineMaterial, paths: Point[][], place: Place) {
         path.slice(1).flatMap((end, index) => [place(...path[index]), place(...end)].flat()),
     );
 
-    return segments(material, points);
+    return buildSegments(material, points);
 }
