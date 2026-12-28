@@ -15,6 +15,7 @@ export default defineConfig({
     },
     rules: {
         "typescript/no-floating-promises": ["error", { ignoreVoid: false }],
+        "typescript/consistent-type-definitions": ["error", "type"],
 
         "func-style": "off",
         "id-length": "off",
@@ -43,6 +44,9 @@ export default defineConfig({
 
         "unicorn/text-encoding-identifier-case": "off",
     },
-    overrides: [{ files: ["src/routes/**"], rules: { "react/only-export-components": "off" } }],
+    overrides: [
+        { files: ["src/routes/**"], rules: { "react/only-export-components": "off" } },
+        { files: ["src/router.tsx"], rules: { "typescript/consistent-type-definitions": "off" } },
+    ],
     ignorePatterns: ["dist", "src/route-tree.gen.ts"],
 });
