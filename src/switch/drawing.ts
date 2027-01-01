@@ -17,7 +17,7 @@ import { LineSegments2 } from "three/addons/lines/LineSegments2.js";
 import { LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js";
 
 export type Point = [number, number];
-export type Position = [number, number, number];
+type Position = [number, number, number];
 export type Place = (u: number, v: number) => Position;
 
 const creaseDegrees = 30;
@@ -27,7 +27,7 @@ const rodSides = 20;
 const curveSegments = 6;
 const coordinatesPerVertex = 3;
 
-export function placeAt<Target extends Object3D>(object: Target, position: Position) {
+function placeAt<Target extends Object3D>(object: Target, position: Position) {
     object.position.set(...position);
     return object;
 }
