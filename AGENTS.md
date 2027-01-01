@@ -18,6 +18,10 @@ A one-page personal site. Stack, commands and deploys are in [README.md](README.
 - No comments by default. If code seems to need one, make the code self-descriptive instead, with better names or structure.
 - `main` only changes through pull requests, enforced by a GitHub ruleset. Don't push unless the owner asks. Merging to `main` deploys the site once GitHub Pages is set up.
 - Keep the text, links, colours and layout as they are unless the owner asks for a change.
+- Test what a user does or sees, and what would otherwise fail silently (such as `/index.html` showing "Page not found" instead of the home page, or `404.html` loading the app script).
+    - Before adding a test, name the problem a user would notice without it. If there is none, or another test already catches it, don't add the test.
+    - Test through the entry points the app itself uses. Never export an internal helper only to test it.
+    - Don't test implementation details, such as re-renders, DOM identity, element counts or how state is stored.
 - Don't write tests for trivial things, static text or small visual details. Check those by looking at the page.
 - Test our own code. Don't test third-party library behaviour that the library is expected to test itself.
 - Add dependencies at their latest stable version.
