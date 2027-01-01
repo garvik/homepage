@@ -39,6 +39,7 @@ export default defineConfig({
         "react/jsx-filename-extension": "off",
         "react/jsx-no-literals": "off",
         "react/jsx-props-no-spreading": "off",
+        "react/forbid-component-props": "off",
         "react/react-in-jsx-scope": "off",
         "unicorn/no-null": "off",
 
